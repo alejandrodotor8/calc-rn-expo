@@ -3,12 +3,6 @@ import { Pressable, StyleSheet, Text } from "react-native";
 
 import { COLORS } from "@/constants/colors";
 
-interface ButtonProps {
-  label: string;
-  variant?: "orange" | "gray" | "darkGray";
-  size?: "small" | "large";
-}
-
 const backgroundColor = {
   orange: COLORS.orange,
   gray: COLORS.lightGray,
@@ -20,14 +14,22 @@ const textColor = {
   darkGray: COLORS.textPrimary,
 };
 
+interface ButtonProps {
+  label: string;
+  variant?: "orange" | "gray" | "darkGray";
+  size?: "small" | "large";
+  onPress: () => void;
+}
+
 export const Button = ({
   label,
   variant = "darkGray",
   size = "small",
+  onPress,
 }: ButtonProps) => {
   return (
     <Pressable
-      onPressIn={() => console.log("pressed")}
+      onPress={onPress}
       style={({ pressed }) => [
         styles.container,
         styles[size],
