@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 import { Pressable, StyleSheet, Text } from "react-native";
 
 import { COLORS } from "@/constants/colors";
@@ -21,28 +21,29 @@ interface ButtonProps {
   onPress: () => void;
 }
 
-export const Button = ({
-  label,
-  variant = "darkGray",
-  size = "small",
-  onPress,
-}: ButtonProps) => {
-  return (
-    <Pressable
-      onPress={onPress}
-      style={({ pressed }) => [
-        styles.container,
-        styles[size],
-        {
-          backgroundColor: backgroundColor[variant] + (pressed ? "99" : ""),
-          transform: [{ scale: pressed ? 0.98 : 1 }],
-        },
-      ]}
-    >
-      <Text style={[styles.text, { color: textColor[variant] }]}>{label}</Text>
-    </Pressable>
-  );
-};
+export const Button = memo(
+  ({ label, variant = "darkGray", size = "small", onPress }: ButtonProps) => {
+    return (
+      <Pressable
+        onPress={onPress}
+        style={({ pressed }) => [
+          styles.container,
+          styles[size],
+          {
+            backgroundColor: backgroundColor[variant] + (pressed ? "99" : ""),
+            transform: [{ scale: pressed ? 0.98 : 1 }],
+          },
+        ]}
+      >
+        <Text style={[styles.text, { color: textColor[variant] }]}>
+          {label}
+        </Text>
+      </Pressable>
+    );
+  }
+);
+
+Button.displayName = "Button";
 
 const styles = StyleSheet.create({
   container: {
