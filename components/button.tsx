@@ -1,3 +1,4 @@
+import * as Haptics from "expo-haptics";
 import React, { memo } from "react";
 import { Pressable, StyleSheet, Text } from "react-native";
 
@@ -25,6 +26,7 @@ export const Button = memo(
   ({ label, variant = "darkGray", size = "small", onPress }: ButtonProps) => {
     return (
       <Pressable
+        onPressIn={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Rigid)}
         onPress={onPress}
         style={({ pressed }) => [
           styles.container,
